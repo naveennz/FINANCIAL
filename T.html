@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analysis Quiz - Master Your Exam</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .bg-circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .bg-circle:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -150px;
+            right: -150px;
+            background: var(--gradient-3);
+            animation-delay: 5s;
+        }
+        
+        .bg-circle:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 50%;
+            background: var(--gradient-2);
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(30px, 50px) scale(1.05); }
+        }
+        
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            animation: slideDown 0.6s ease-out 0.2s both;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Selection */
+        .section-selection {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+            animation: fadeIn 0.6s ease-out 0.4s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-selection h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .section-btn {
+            background: var(--bg-hover);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+        
+        .section-btn:hover::before {
+            left: 0;
+        }
+        
+        .section-btn:hover {
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .section-btn.active {
+            background: var(--gradient-1);
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .section-count {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            font-weight: 400;
+        }
+        
+        .section-btn.active .section-count {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .start-quiz-btn {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .start-quiz-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+        }
+        
+        .start-quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Quiz Container */
+        .quiz-container {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            display: none;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-hover);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            width: 0%;
+            transition: width 0.4s ease;
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Question Card */
+        .question-card {
+            margin-bottom: 30px;
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: var(--text-primary);
+        }
+        
+        /* Options */
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            background: var(--bg-hover);
+            border: 2px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            animation: fadeInUp 0.5s ease-out both;
+        }
+        
+        .option:nth-child(1) { animation-delay: 0.1s; }
+        .option:nth-child(2) { animation-delay: 0.2s; }
+        .option:nth-child(3) { animation-delay: 0.3s; }
+        .option:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .option:hover {
+            border-color: var(--primary);
+            transform: translateX(5px);
+            background: linear-gradient(90deg, var(--bg-hover) 0%, rgba(37, 99, 235, 0.1) 100%);
+        }
+        
+        .option-letter {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .option-text {
+            flex: 1;
+            font-size: 1.05rem;
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.2) 0%, rgba(37, 99, 235, 0.05) 100%);
+        }
+        
+        .option.selected .option-letter {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .option.correct {
+            border-color: var(--success);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.05) 100%);
+        }
+        
+        .option.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+        
+        .option.incorrect {
+            border-color: var(--danger);
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.05) 100%);
+        }
+        
+        .option.incorrect .option-letter {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid var(--border);
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .nav-btn.primary {
+            background: var(--gradient-1);
+            border-color: transparent;
+        }
+        
+        .nav-btn.primary:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Results */
+        .results-container {
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+            display: none;
+            animation: scaleIn 0.6s ease-out;
+        }
+        
+        .results-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-out;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .results-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .results-score {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 30px 0;
+            color: var(--text-primary);
+        }
+        
+        .results-percentage {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+        
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-card {
+            background: var(--bg-hover);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .stat-card.correct .stat-value {
+            color: var(--success);
+        }
+        
+        .stat-card.incorrect .stat-value {
+            color: var(--danger);
+        }
+        
+        .results-actions {
+            display: grid;
+            gap: 15px;
+            margin-top: 40px;
+        }
+        
+        .results-btn {
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .results-btn.primary {
+            background: var(--gradient-1);
+            color: white;
+        }
+        
+        .results-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+        }
+        
+        .results-btn.secondary {
+            background: var(--bg-hover);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+        }
+        
+        .results-btn.secondary:hover {
+            border-color: var(--primary);
+        }
+        
+        /* Timer */
+        .timer {
+            background: var(--bg-hover);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .timer.warning {
+            background: var(--warning);
+            color: var(--bg-main);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .quiz-container, .results-container {
+                padding: 25px;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .results-score {
+                font-size: 3rem;
+            }
+            
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Explanation Box */
+        .explanation {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            animation: slideDown 0.4s ease-out;
+        }
+        
+        .explanation-title {
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .explanation-text {
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💼 Financial Analysis Quiz</h1>
+            <p>Master your university exam with 220+ comprehensive questions</p>
+        </div>
+
+        <!-- Section Selection -->
+        <div class="section-selection" id="sectionSelection">
+            <h2>📚 Choose Your Topic</h2>
+            <div class="sections-grid" id="sectionsGrid"></div>
+            <button class="start-quiz-btn" id="startQuizBtn" disabled>Start Quiz</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quizContainer">
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span id="progressText">Question 1 of 20</span>
+                    <span class="timer" id="timer">⏱️ 00:00</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">QUESTION 1</div>
+                <div class="question-text" id="questionText"></div>
+            </div>
+
+            <div class="options" id="optionsContainer"></div>
+            
+            <div class="explanation" id="explanation">
+                <div class="explanation-title">
+                    <span>✓</span>
+                    <span>Correct Answer</span>
+                </div>
+                <div class="explanation-text" id="explanationText"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevBtn" disabled>← Previous</button>
+                <button class="nav-btn primary" id="nextBtn">Next →</button>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div class="results-container" id="resultsContainer">
+            <div class="results-icon" id="resultsIcon"></div>
+            <div class="results-title" id="resultsTitle"></div>
+            <div class="results-score" id="resultsScore"></div>
+            <div class="results-percentage" id="resultsPercentage"></div>
+            
+            <div class="results-stats">
+                <div class="stat-card correct">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card incorrect">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="timeSpent">0:00</div>
+                    <div class="stat-label">Time Spent</div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="results-btn primary" id="retryBtn">🔄 Try Again</button>
+                <button class="results-btn secondary" id="newTopicBtn">📚 Choose New Topic</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const quizData = {
+            "Financial Analysis Overview": [
+                {
+                    question: "What is the primary purpose of financial analysis?",
+                    options: ["To prepare financial statements", "To evaluate company performance and make recommendations", "To audit financial records", "To calculate tax liabilities"],
+                    correct: 1
+                },
+                {
+                    question: "Financial management is concerned with which of the following decisions?",
+                    options: ["Investment decisions only", "Financing decisions only", "Investment, financing, and asset management decisions", "Marketing decisions only"],
+                    correct: 2
+                },
+                {
+                    question: "Which party is primarily interested in the earning capacity and future growth prospects of a business?",
+                    options: ["Trade unions", "Tax authorities", "Investors", "Suppliers"],
+                    correct: 2
+                },
+                {
+                    question: "What type of analysis compares financial data of a company over several years?",
+                    options: ["Vertical analysis", "Horizontal analysis", "Cross-sectional analysis", "Static analysis"],
+                    correct: 1
+                },
+                {
+                    question: "Which of the following is NOT a limitation of financial analysis?",
+                    options: ["Based only on monetary information", "Ignores non-monetary factors", "Provides exact future predictions", "Based on historical cost"],
+                    correct: 2
+                },
+                {
+                    question: "Inter-firm analysis involves:",
+                    options: ["Comparing a firm's performance over time", "Comparing financial data with competitors", "Analyzing internal operations only", "Evaluating employee performance"],
+                    correct: 1
+                },
+                {
+                    question: "Which standard is commonly used for comparison in financial analysis?",
+                    options: ["Personal judgment only", "Industry averages", "Random benchmarks", "Competitor gossip"],
+                    correct: 1
+                },
+                {
+                    question: "Long-term financial analysis measures:",
+                    options: ["Liquidity position only", "Solvency, stability, and profitability", "Cash flow only", "Working capital only"],
+                    correct: 1
+                },
+                {
+                    question: "External financial analysis is performed by:",
+                    options: ["Company employees only", "Investors, creditors, and government agencies", "Internal auditors", "Company directors only"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of measuring profitability in financial analysis?",
+                    options: ["To determine tax liability", "To assess the firm's ability to generate profits", "To calculate employee bonuses", "To set product prices"],
+                    correct: 1
+                },
+                {
+                    question: "Which financial statement provides information about a company's financial position at a specific point in time?",
+                    options: ["Income statement", "Cash flow statement", "Balance sheet", "Statement of retained earnings"],
+                    correct: 2
+                },
+                {
+                    question: "The most important financial statements include all EXCEPT:",
+                    options: ["Income statement", "Balance sheet", "Cash flow statement", "Marketing plan"],
+                    correct: 3
+                },
+                {
+                    question: "Who among the following is interested in financial statements for negotiating wages?",
+                    options: ["Investors", "Trade unions", "Tax authorities", "Researchers"],
+                    correct: 1
+                },
+                {
+                    question: "Static analysis is also known as:",
+                    options: ["Horizontal analysis", "Vertical analysis", "Time series analysis", "Cross-sectional analysis"],
+                    correct: 1
+                },
+                {
+                    question: "What minimum number of years of historic financial performance should be gathered for effective analysis?",
+                    options: ["Two years", "Three years", "Five years", "Ten years"],
+                    correct: 2
+                },
+                {
+                    question: "Which of the following parties uses financial information to determine tax liability?",
+                    options: ["Investors", "Employees", "Tax authorities", "Trade unions"],
+                    correct: 2
+                },
+                {
+                    question: "The stewardship role of accounting information ensures:",
+                    options: ["Profit maximization", "Items are tracked and accounted for explicitly", "Tax minimization", "Market dominance"],
+                    correct: 1
+                },
+                {
+                    question: "Financial analysis based on material used can be classified into:",
+                    options: ["Internal and external analysis", "Short-term and long-term analysis", "Quantitative and qualitative analysis", "Primary and secondary analysis"],
+                    correct: 0
+                },
+                {
+                    question: "Which analysis involves comparison of financial data with industry averages?",
+                    options: ["Intra-firm analysis", "Inter-firm analysis", "Time series analysis", "Vertical analysis"],
+                    correct: 1
+                },
+                {
+                    question: "The primary users of financial analysis include all EXCEPT:",
+                    options: ["Management", "Investors", "Competitors' employees", "Lenders"],
+                    correct: 2
+                }
+            ],
+            "Financial Reporting & GAAP": [
+                {
+                    question: "GAAP stands for:",
+                    options: ["Generally Accepted Auditing Principles", "Generally Accepted Accounting Principles", "Government Approved Accounting Practices", "Global Accounting and Auditing Principles"],
+                    correct: 1
+                },
+                {
+                    question: "Which of the following is a fundamental qualitative characteristic of financial information?",
+                    options: ["Comparability", "Relevance", "Timeliness", "Understandability"],
+                    correct: 1
+                },
+                {
+                    question: "The going concern assumption assumes that:",
+                    options: ["The company will be liquidated soon", "The entity will remain in business indefinitely", "The company will merge with another", "The business will stop operations"],
+                    correct: 1
+                },
+                {
+                    question: "According to the revenue recognition principle, revenue should be recorded when:",
+                    options: ["Cash is received", "Earned, regardless of when cash is received", "The invoice is sent", "The product is manufactured"],
+                    correct: 1
+                },
+                {
+                    question: "The matching principle states that:",
+                    options: ["Revenue and expenses should be matched in the period they occur", "Assets should match liabilities", "Income should match equity", "Cash inflows should match outflows"],
+                    correct: 0
+                },
+                {
+                    question: "Which assumption states that a business is separate from its owner?",
+                    options: ["Going concern", "Economic entity", "Monetary unit", "Periodicity"],
+                    correct: 1
+                },
+                {
+                    question: "The monetary unit assumption assumes that:",
+                    options: ["All transactions must be in US dollars", "Everything in financial statements must be expressed in monetary terms", "Money has constant value", "Only cash transactions are recorded"],
+                    correct: 1
+                },
+                {
+                    question: "Faithful representation means that financial information is:",
+                    options: ["Relevant to users", "Accurate and complete", "Timely and understandable", "Comparable across periods"],
+                    correct: 1
+                },
+                {
+                    question: "Which of the following is an enhancing qualitative characteristic?",
+                    options: ["Relevance", "Faithful representation", "Comparability", "Materiality"],
+                    correct: 2
+                },
+                {
+                    question: "Financial reporting aims to provide information useful to:",
+                    options: ["Tax authorities only", "Investors, lenders, and creditors", "Government only", "Employees only"],
+                    correct: 1
+                },
+                {
+                    question: "Components of GAAP include all EXCEPT:",
+                    options: ["National accounting standards", "Company law", "Stock exchange requirements", "Marketing strategies"],
+                    correct: 3
+                },
+                {
+                    question: "Verifiability as a qualitative characteristic means:",
+                    options: ["Information can be verified by independent observers", "Information is always 100% accurate", "Information never changes", "Information is easy to understand"],
+                    correct: 0
+                },
+                {
+                    question: "Which financial statement shows a company's revenues and expenses?",
+                    options: ["Balance sheet", "Income statement", "Cash flow statement", "Statement of shareholders' equity"],
+                    correct: 1
+                },
+                {
+                    question: "Timeliness means that information:",
+                    options: ["Is always perfect", "Is available to decision-makers before it loses relevance", "Never expires", "Is historical"],
+                    correct: 1
+                },
+                {
+                    question: "The objective of general purpose financial reporting is to provide information about:",
+                    options: ["Employee performance", "Financial position and performance of the entity", "Marketing strategies", "Competitor analysis"],
+                    correct: 1
+                },
+                {
+                    question: "If a company purchases supplies on credit, according to the matching principle:",
+                    options: ["Record when cash is paid", "Record the expense when incurred", "Record next year", "Don't record"],
+                    correct: 1
+                },
+                {
+                    question: "Financial notes in financial reporting include:",
+                    options: ["Management opinions only", "Additional disclosures and explanations", "Marketing plans", "Employee records"],
+                    correct: 1
+                },
+                {
+                    question: "Understandability means that financial information:",
+                    options: ["Should be comprehensible to users with reasonable business knowledge", "Should be complex", "Should use technical jargon", "Should be brief only"],
+                    correct: 0
+                },
+                {
+                    question: "Which of the following is part of financial reporting?",
+                    options: ["Audit and internal controls", "Marketing materials", "Product catalogs", "Customer feedback"],
+                    correct: 0
+                },
+                {
+                    question: "The purpose of financial reporting is to:",
+                    options: ["Hide company problems", "Provide transparent financial information", "Confuse competitors", "Avoid taxes"],
+                    correct: 1
+                }
+            ],
+            "Operating Decisions": [
+                {
+                    question: "Operating decisions are primarily:",
+                    options: ["Long-term strategic actions", "Short-term tactical actions affecting profitability", "Financing decisions", "Investment decisions"],
+                    correct: 1
+                },
+                {
+                    question: "CVP analysis examines the relationship between:",
+                    options: ["Cost, volume, and profit", "Capital, value, and performance", "Cash, vendors, and products", "Competition, value, and pricing"],
+                    correct: 0
+                },
+                {
+                    question: "The break-even point is where:",
+                    options: ["Profit is maximized", "Total revenue equals total cost", "Only fixed costs are covered", "Variable costs equal zero"],
+                    correct: 1
+                },
+                {
+                    question: "Contribution margin is calculated as:",
+                    options: ["Sales - Variable costs", "Sales - Fixed costs", "Sales - Total costs", "Revenue - Operating expenses"],
+                    correct: 0
+                },
+                {
+                    question: "Fixed costs are costs that:",
+                    options: ["Vary with production volume", "Remain constant regardless of activity level", "Only include labor", "Change daily"],
+                    correct: 1
+                },
+                {
+                    question: "Variable costs:",
+                    options: ["Remain constant", "Vary directly with volume of activity", "Are always zero", "Include rent"],
+                    correct: 1
+                },
+                {
+                    question: "Semi-variable costs contain:",
+                    options: ["Only fixed components", "Only variable components", "Both fixed and variable components", "No cost components"],
+                    correct: 2
+                },
+                {
+                    question: "The formula for break-even point in units is:",
+                    options: ["Fixed costs / Selling price", "Fixed costs / Variable cost per unit", "Fixed costs / Contribution per unit", "Total costs / Selling price"],
+                    correct: 2
+                },
+                {
+                    question: "Margin of safety represents:",
+                    options: ["Expected losses", "Excess of actual sales over break-even sales", "Fixed costs only", "Variable costs only"],
+                    correct: 1
+                },
+                {
+                    question: "Operating leverage measures:",
+                    options: ["Market share", "How sensitive operating profit is to changes in sales", "Customer satisfaction", "Employee productivity"],
+                    correct: 1
+                },
+                {
+                    question: "High operating leverage means:",
+                    options: ["Low fixed costs", "High fixed costs relative to variable costs", "No risk", "Low profitability"],
+                    correct: 1
+                },
+                {
+                    question: "A make-or-buy decision should consider:",
+                    options: ["Variable costs only", "Fixed costs only", "Variable costs, avoidable fixed costs, and opportunity costs", "Sunk costs"],
+                    correct: 2
+                },
+                {
+                    question: "Sunk costs are:",
+                    options: ["Future costs", "Costs already incurred and cannot be recovered", "Opportunity costs", "Variable costs"],
+                    correct: 1
+                },
+                {
+                    question: "Relevant costs for decision-making are:",
+                    options: ["Historical costs", "Sunk costs", "Future costs that differ between alternatives", "Committed costs"],
+                    correct: 2
+                },
+                {
+                    question: "In a product mix decision with limited resources, priority should be given to products with:",
+                    options: ["Highest selling price", "Highest contribution per unit", "Highest contribution per unit of limiting factor", "Lowest cost"],
+                    correct: 2
+                },
+                {
+                    question: "A special order should be accepted if:",
+                    options: ["It covers only variable costs", "Extra revenue exceeds extra costs and doesn't affect normal sales", "The price is higher than regular price", "It uses all capacity"],
+                    correct: 1
+                },
+                {
+                    question: "In a shutdown decision, continue operating if:",
+                    options: ["Contribution is positive", "Contribution exceeds avoidable fixed costs", "Revenue exceeds variable costs", "All of the above"],
+                    correct: 3
+                },
+                {
+                    question: "P/V ratio is calculated as:",
+                    options: ["(Profit / Sales) × 100", "(Contribution / Sales) × 100", "(Variable cost / Sales) × 100", "(Fixed cost / Sales) × 100"],
+                    correct: 1
+                },
+                {
+                    question: "The degree of operating leverage (DOL) is:",
+                    options: ["Contribution margin ÷ Operating profit", "Operating profit ÷ Sales", "Fixed costs ÷ Variable costs", "Sales ÷ Contribution"],
+                    correct: 0
+                },
+                {
+                    question: "Sensitivity analysis tests:",
+                    options: ["How one variable affects the outcome", "Multiple variables simultaneously", "Historical trends only", "Market conditions"],
+                    correct: 0
+                }
+            ],
+            "Investment Decisions": [
+                {
+                    question: "Investment decision involves:",
+                    options: ["Allocation of capital to investment opportunities", "Day-to-day operations", "Employee hiring", "Marketing strategies"],
+                    correct: 0
+                },
+                {
+                    question: "The main objectives of investment decisions include:",
+                    options: ["Maximize returns and manage risk", "Minimize investments", "Avoid all risks", "Reduce assets"],
+                    correct: 0
+                },
+                {
+                    question: "Capital budgeting decisions relate to:",
+                    options: ["Short-term investments", "Long-term investment in fixed assets", "Working capital only", "Marketing expenses"],
+                    correct: 1
+                },
+                {
+                    question: "Payback period measures:",
+                    options: ["Total profit from investment", "Time to recover initial investment", "Rate of return", "Net present value"],
+                    correct: 1
+                },
+                {
+                    question: "A weakness of the payback period method is:",
+                    options: ["Easy to calculate", "Ignores time value of money", "Shows risk", "Shows liquidity"],
+                    correct: 1
+                },
+                {
+                    question: "Net Present Value (NPV) is:",
+                    options: ["Sum of all cash flows", "PV of inflows minus initial investment", "Total revenue minus costs", "Payback period"],
+                    correct: 1
+                },
+                {
+                    question: "If NPV is greater than zero, the project should be:",
+                    options: ["Rejected", "Accepted", "Re-evaluated", "Ignored"],
+                    correct: 1
+                },
+                {
+                    question: "Internal Rate of Return (IRR) is the rate at which:",
+                    options: ["NPV equals zero", "Payback occurs", "Profit is maximized", "Costs equal revenue"],
+                    correct: 0
+                },
+                {
+                    question: "Profitability Index (PI) is calculated as:",
+                    options: ["PV of future cash flows / Initial cost", "NPV / Initial cost", "IRR / Cost", "Payback / Investment"],
+                    correct: 0
+                },
+                {
+                    question: "A project is acceptable if PI is:",
+                    options: ["Less than 1", "Equal to or greater than 1", "Negative", "Zero"],
+                    correct: 1
+                },
+                {
+                    question: "Discounted payback period considers:",
+                    options: ["Nominal cash flows", "Present value of cash flows", "Future value only", "Accounting profit"],
+                    correct: 1
+                },
+                {
+                    question: "Which method considers time value of money?",
+                    options: ["Simple payback period", "Accounting rate of return", "Net Present Value", "Book value method"],
+                    correct: 2
+                },
+                {
+                    question: "The main advantage of NPV method is:",
+                    options: ["Ignores time value", "Shows wealth change from project acceptance", "Complex calculations", "Requires no discount rate"],
+                    correct: 1
+                },
+                {
+                    question: "Replacement decisions involve:",
+                    options: ["Buying new assets only", "Whether to replace old assets with new ones", "Selling all assets", "Leasing decisions"],
+                    correct: 1
+                },
+                {
+                    question: "Expansion decisions relate to:",
+                    options: ["Reducing operations", "Growing business operations", "Liquidation", "Downsizing"],
+                    correct: 1
+                },
+                {
+                    question: "In comparing mutually exclusive projects, choose the one with:",
+                    options: ["Shortest payback", "Highest NPV", "Lowest cost", "Fastest completion"],
+                    correct: 1
+                },
+                {
+                    question: "Discounted cash flow methods include:",
+                    options: ["Payback period", "NPV, IRR, and PI", "Accounting rate of return", "Book value"],
+                    correct: 1
+                },
+                {
+                    question: "The payback period ignores:",
+                    options: ["Initial investment", "Cash flows after payback", "All cash flows", "Variable costs"],
+                    correct: 1
+                },
+                {
+                    question: "If a project has an IRR higher than the required rate of return:",
+                    options: ["Reject the project", "Accept the project", "Ignore the project", "Recalculate"],
+                    correct: 1
+                },
+                {
+                    question: "Capital rationing occurs when:",
+                    options: ["Unlimited funds available", "Limited funds available for investment", "No projects available", "High interest rates"],
+                    correct: 1
+                }
+            ],
+            "Financial Decisions": [
+                {
+                    question: "Financing decision relates to:",
+                    options: ["Product pricing", "Borrowing and allocation of funds", "Employee compensation", "Marketing strategy"],
+                    correct: 1
+                },
+                {
+                    question: "The two primary types of financing are:",
+                    options: ["Internal and external", "Equity and debt", "Short-term and long-term", "Domestic and foreign"],
+                    correct: 1
+                },
+                {
+                    question: "Using company's own money for financing includes:",
+                    options: ["Debentures", "Share capital and retained earnings", "Bank loans", "Bonds"],
+                    correct: 1
+                },
+                {
+                    question: "Borrowing funds from outside includes:",
+                    options: ["Retained earnings", "Debentures, loans, and bonds", "Share capital", "Reserves"],
+                    correct: 1
+                },
+                {
+                    question: "Current ratio is calculated as:",
+                    options: ["Current assets / Current liabilities", "Current liabilities / Current assets", "Total assets / Total liabilities", "Cash / Current liabilities"],
+                    correct: 0
+                },
+                {
+                    question: "A current ratio greater than 1 indicates:",
+                    options: ["Insolvency", "Ability to meet short-term obligations", "Bankruptcy", "High debt"],
+                    correct: 1
+                },
+                {
+                    question: "Quick ratio excludes which current asset?",
+                    options: ["Cash", "Accounts receivable", "Inventory", "Marketable securities"],
+                    correct: 2
+                },
+                {
+                    question: "The ideal quick ratio is generally:",
+                    options: ["Less than 1", "1:1", "2:1", "5:1"],
+                    correct: 1
+                },
+                {
+                    question: "Total debt ratio measures:",
+                    options: ["Equity financing", "Percentage of assets financed by debt", "Profit margin", "Liquidity"],
+                    correct: 1
+                },
+                {
+                    question: "Debt-to-equity ratio shows:",
+                    options: ["Asset utilization", "Relative use of borrowed money versus own money", "Profit margin", "Sales growth"],
+                    correct: 1
+                },
+                {
+                    question: "A debt-to-equity ratio much more than 2 indicates:",
+                    options: ["Low risk", "Heavy borrowing and higher risk", "Strong equity position", "No debt"],
+                    correct: 1
+                },
+                {
+                    question: "Gross profit margin ratio is:",
+                    options: ["Gross profit / Net sales", "Net profit / Sales", "Operating profit / Sales", "EBIT / Sales"],
+                    correct: 0
+                },
+                {
+                    question: "Asset turnover ratio measures:",
+                    options: ["Profitability", "Efficiency in using assets to generate sales", "Liquidity", "Solvency"],
+                    correct: 1
+                },
+                {
+                    question: "Asset turnover ratio is calculated as:",
+                    options: ["Sales / Current assets", "Net sales / Average total assets", "Assets / Sales", "Profit / Assets"],
+                    correct: 1
+                },
+                {
+                    question: "Red flag: Increasing debt-to-equity ratio indicates:",
+                    options: ["Strong financial position", "Over-reliance on debt", "Profitability", "Good liquidity"],
+                    correct: 1
+                },
+                {
+                    question: "Negative free cash flow is a red flag indicating:",
+                    options: ["Strong growth", "Inability to fund operations/growth", "High profits", "Low debt"],
+                    correct: 1
+                },
+                {
+                    question: "To address high debt levels, a company should:",
+                    options: ["Borrow more", "Issue more equity to reduce leverage", "Ignore the problem", "Increase prices"],
+                    correct: 1
+                },
+                {
+                    question: "Factors influencing financing decisions include:",
+                    options: ["Cost, risk, and cash flow position", "Only cost", "Only risk", "Marketing factors only"],
+                    correct: 0
+                },
+                {
+                    question: "Wise financing decisions can lead to:",
+                    options: ["Decreased investor wealth", "Increased market valuation and investor wealth", "Higher costs", "Lower profits"],
+                    correct: 1
+                },
+                {
+                    question: "Solvency ratios measure a firm's ability to meet:",
+                    options: ["Short-term obligations only", "Long-term obligations", "Marketing goals", "Production targets"],
+                    correct: 1
+                }
+            ],
+            "Capital Structure & Solvency": [
+                {
+                    question: "Capital structure is the combination of:",
+                    options: ["Short-term debt only", "Long-term debt and equity", "Current assets and liabilities", "Revenue and expenses"],
+                    correct: 1
+                },
+                {
+                    question: "Financial structure includes:",
+                    options: ["Only long-term sources", "All sources of finance (short-term and long-term)", "Only equity", "Only debt"],
+                    correct: 1
+                },
+                {
+                    question: "Which component of capital structure has fixed interest payments?",
+                    options: ["Equity shares", "Debentures/Bonds", "Retained earnings", "Reserves"],
+                    correct: 1
+                },
+                {
+                    question: "Preference shares provide:",
+                    options: ["Variable dividends", "Fixed dividends", "No dividends", "Voting rights always"],
+                    correct: 1
+                },
+                {
+                    question: "Retained earnings are:",
+                    options: ["External source of funds", "Internal source of funds", "Debt financing", "Current liability"],
+                    correct: 1
+                },
+                {
+                    question: "Optimal capital structure aims to:",
+                    options: ["Maximize debt", "Minimize WACC and maximize firm value", "Maximize equity only", "Eliminate all debt"],
+                    correct: 1
+                },
+                {
+                    question: "An unlevered firm has:",
+                    options: ["Only debt", "No debt, only equity", "Equal debt and equity", "High leverage"],
+                    correct: 1
+                },
+                {
+                    question: "A levered firm uses:",
+                    options: ["Only equity", "Only debt", "Both debt and equity", "No financing"],
+                    correct: 2
+                },
+                {
+                    question: "WACC stands for:",
+                    options: ["Working Assets Capital Cost", "Weighted Average Cost of Capital", "Whole Amount of Current Capital", "World Average Corporate Capital"],
+                    correct: 1
+                },
+                {
+                    question: "According to MM theory without taxes, firm value is:",
+                    options: ["Dependent on capital structure", "Independent of capital structure", "Maximized with all debt", "Minimized with equity"],
+                    correct: 1
+                },
+                {
+                    question: "MM theory with taxes states that:",
+                    options: ["Debt decreases firm value", "Debt increases firm value due to tax shield", "Capital structure is irrelevant", "Equity is better than debt"],
+                    correct: 1
+                },
+                {
+                    question: "Interest tax shield equals:",
+                    options: ["Interest expense only", "Corporate tax rate × Interest payments", "Total debt", "Total equity"],
+                    correct: 1
+                },
+                {
+                    question: "As leverage increases, cost of equity:",
+                    options: ["Decreases", "Increases due to higher financial risk", "Remains constant", "Becomes zero"],
+                    correct: 1
+                },
+                {
+                    question: "Trade-off theory suggests:",
+                    options: ["Use maximum debt", "Balance tax benefits of debt against bankruptcy costs", "Use only equity", "Ignore capital structure"],
+                    correct: 1
+                },
+                {
+                    question: "Pecking order theory suggests firms prefer:",
+                    options: ["External financing first", "Internal financing, then debt, then equity", "Equity only", "Debt only"],
+                    correct: 1
+                },
+                {
+                    question: "Solvency refers to ability to:",
+                    options: ["Meet short-term obligations", "Meet long-term obligations", "Generate sales", "Control costs"],
+                    correct: 1
+                },
+                {
+                    question: "Debt-to-equity ratio is calculated as:",
+                    options: ["Total debt / Total equity", "Total equity / Total debt", "Current debt / Equity", "Long-term debt / Current equity"],
+                    correct: 0
+                },
+                {
+                    question: "Higher debt ratio indicates:",
+                    options: ["Lower financial risk", "Higher financial risk", "Strong equity position", "No leverage"],
+                    correct: 1
+                },
+                {
+                    question: "Interest coverage ratio is:",
+                    options: ["EBIT / Interest expense", "Interest / EBIT", "Sales / Interest", "Assets / Interest"],
+                    correct: 0
+                },
+                {
+                    question: "DSCR stands for:",
+                    options: ["Debt Service Cost Ratio", "Debt Service Coverage Ratio", "Default Service Credit Rating", "Debenture Service Corporate Ratio"],
+                    correct: 1
+                }
+            ],
+            "Working Capital Management": [
+                {
+                    question: "Working capital is:",
+                    options: ["Fixed assets", "Current assets minus current liabilities", "Long-term debt", "Equity only"],
+                    correct: 1
+                },
+                {
+                    question: "Gross working capital refers to:",
+                    options: ["Current liabilities only", "Total current assets", "Net working capital", "Fixed assets"],
+                    correct: 1
+                },
+                {
+                    question: "Net working capital is:",
+                    options: ["Current assets only", "Current assets - Current liabilities", "Total assets", "Fixed assets - Current liabilities"],
+                    correct: 1
+                },
+                {
+                    question: "Permanent working capital is:",
+                    options: ["Temporary investment", "Minimum amount continuously required", "Variable working capital", "Short-term only"],
+                    correct: 1
+                },
+                {
+                    question: "Temporary working capital is required for:",
+                    options: ["Continuous operations", "Seasonal or temporary business activities", "Fixed assets", "Long-term debt"],
+                    correct: 1
+                },
+                {
+                    question: "Operating cycle is:",
+                    options: ["Cash cycle only", "Inventory period + Receivables period", "Payables period", "Production period"],
+                    correct: 1
+                },
+                {
+                    question: "Cash cycle is calculated as:",
+                    options: ["Operating cycle only", "Operating cycle - Payables period", "Inventory period only", "Receivables period only"],
+                    correct: 1
+                },
+                {
+                    question: "Adequate working capital ensures:",
+                    options: ["Bankruptcy", "Smooth operations and ability to meet obligations", "High debt", "Low profits"],
+                    correct: 1
+                },
+                {
+                    question: "Inadequate working capital can lead to:",
+                    options: ["High profits", "Idle fixed assets and frequent stoppages", "Strong liquidity", "Market dominance"],
+                    correct: 1
+                },
+                {
+                    question: "The matching approach suggests:",
+                    options: ["Finance all assets with debt", "Match maturity of assets with maturity of financing", "Use only equity", "Ignore financing"],
+                    correct: 1
+                },
+                {
+                    question: "Conservative approach relies on:",
+                    options: ["Short-term financing heavily", "Long-term financing heavily", "No financing", "Only equity"],
+                    correct: 1
+                },
+                {
+                    question: "Aggressive approach uses:",
+                    options: ["Long-term funds only", "More short-term funds than warranted", "No debt", "Only permanent capital"],
+                    correct: 1
+                },
+                {
+                    question: "Conservative approach has:",
+                    options: ["Higher risk, higher return", "Lower risk, lower return", "No risk", "Maximum return"],
+                    correct: 1
+                },
+                {
+                    question: "Aggressive approach provides:",
+                    options: ["Lower risk", "Higher risk but potentially higher return", "No return", "Guaranteed profits"],
+                    correct: 1
+                },
+                {
+                    question: "Determinants of working capital include:",
+                    options: ["Nature of business only", "Nature, size, seasonality, and growth of business", "Location only", "Age of company only"],
+                    correct: 1
+                },
+                {
+                    question: "Seasonal businesses require:",
+                    options: ["Constant working capital", "Higher temporary working capital during peak seasons", "No working capital", "Only permanent capital"],
+                    correct: 1
+                },
+                {
+                    question: "Access to money market affects:",
+                    options: ["Product quality", "Working capital requirements", "Employee satisfaction", "Marketing strategy"],
+                    correct: 1
+                },
+                {
+                    question: "Current assets include:",
+                    options: ["Buildings", "Cash, receivables, inventory", "Long-term investments", "Goodwill"],
+                    correct: 1
+                },
+                {
+                    question: "Current liabilities include:",
+                    options: ["Long-term debt", "Accounts payable, short-term loans", "Equity", "Retained earnings"],
+                    correct: 1
+                },
+                {
+                    question: "Proper working capital management helps in:",
+                    options: ["Reducing profits", "Meeting obligations and maximizing profitability", "Increasing debt", "Eliminating assets"],
+                    correct: 1
+                }
+            ],
+            "Financial Modelling": [
+                {
+                    question: "A financial model is:",
+                    options: ["Historical analysis only", "Tool displaying solutions to financial problems with scenarios", "Marketing plan", "Employee database"],
+                    correct: 1
+                },
+                {
+                    question: "Financial models are characterized by:",
+                    options: ["Static nature", "Dynamic nature with flexible inputs", "Manual calculations", "No scenarios"],
+                    correct: 1
+                },
+                {
+                    question: "Financial models typically show:",
+                    options: ["Historical data only", "Forecasts and future projections", "Employee records", "Marketing data"],
+                    correct: 1
+                },
+                {
+                    question: "Integrated financial statement model includes:",
+                    options: ["Income statement only", "Income statement, balance sheet, and cash flow statement", "Balance sheet only", "Marketing reports"],
+                    correct: 1
+                },
+                {
+                    question: "Project finance models focus on:",
+                    options: ["Short-term operations", "Large infrastructure projects and debt servicing", "Employee training", "Marketing campaigns"],
+                    correct: 1
+                },
+                {
+                    question: "DSCR in project finance stands for:",
+                    options: ["Debt Service Cost Ratio", "Debt Service Coverage Ratio", "Default Service Credit Rating", "Discount Service Cash Ratio"],
+                    correct: 1
+                },
+                {
+                    question: "Pricing models analyze:",
+                    options: ["Employee salaries", "Relationship between price and profitability", "Production schedules", "Marketing budgets"],
+                    correct: 1
+                },
+                {
+                    question: "Valuation models are used for:",
+                    options: ["Day-to-day operations", "M&A, LBO, and DCF analyses", "Inventory management", "Customer service"],
+                    correct: 1
+                },
+                {
+                    question: "M&A stands for:",
+                    options: ["Marketing and Advertising", "Mergers and Acquisitions", "Management and Analysis", "Models and Applications"],
+                    correct: 1
+                },
+                {
+                    question: "LBO stands for:",
+                    options: ["Long-term Business Operations", "Leveraged Buyout", "Limited Budget Operations", "Loan-Based Ownership"],
+                    correct: 1
+                },
+                {
+                    question: "DCF stands for:",
+                    options: ["Direct Cash Flow", "Discounted Cash Flow", "Deferred Cost Financing", "Depreciation Cash Factor"],
+                    correct: 1
+                },
+                {
+                    question: "The four aspects of financial modeling are:",
+                    options: ["Problem conception, construction, flexibility testing, results summary", "Only calculation", "Only forecasting", "Only reporting"],
+                    correct: 0
+                },
+                {
+                    question: "Problem conception in modeling involves:",
+                    options: ["Building the model immediately", "Understanding purpose and identifying assumptions", "Formatting only", "Marketing the model"],
+                    correct: 1
+                },
+                {
+                    question: "A financial model should have:",
+                    options: ["Only inputs", "Clear documentation, input, calculation, and output areas", "No structure", "Complex formulas only"],
+                    correct: 1
+                },
+                {
+                    question: "Formula errors in models are:",
+                    options: ["Impossible to make", "Mechanical errors that are easy to spot", "Always acceptable", "Ignored"],
+                    correct: 1
+                },
+                {
+                    question: "Assumption errors in models result from:",
+                    options: ["Perfect data", "Incorrect or inaccurate input assumptions (garbage in, garbage out)", "Too many checks", "Over-testing"],
+                    correct: 1
+                },
+                {
+                    question: "Logic errors in models are:",
+                    options: ["Easy to spot", "Difficult to spot as methodology may be flawed", "Impossible", "Not important"],
+                    correct: 1
+                },
+                {
+                    question: "CAGR stands for:",
+                    options: ["Current Annual Growth Rate", "Compound Annual Growth Rate", "Corporate Average General Return", "Cumulative Actual Growth Ratio"],
+                    correct: 1
+                },
+                {
+                    question: "Growth rate is calculated as:",
+                    options: ["Current revenue - Last year revenue", "(Current revenue / Last year revenue) - 1", "Current revenue × Last year revenue", "Last year revenue / Current revenue"],
+                    correct: 1
+                },
+                {
+                    question: "Benefits of financial modeling include:",
+                    options: ["Time wastage", "Information availability and flexibility for decision-making", "Increased complexity", "Reduced understanding"],
+                    correct: 1
+                }
+            ],
+            "Corporate Restructuring": [
+                {
+                    question: "Corporate restructuring is:",
+                    options: ["Minor operational change", "Action to modify capital structure or operations significantly", "Employee training", "Marketing campaign"],
+                    correct: 1
+                },
+                {
+                    question: "Financial restructuring involves changes in:",
+                    options: ["Products only", "Equity pattern, debt-servicing, and capital structure", "Marketing strategy", "Customer base"],
+                    correct: 1
+                },
+                {
+                    question: "Organizational restructuring involves:",
+                    options: ["Financial changes only", "Changes in organizational structure and hierarchy", "Product changes", "Location changes"],
+                    correct: 1
+                },
+                {
+                    question: "Reasons for corporate restructuring include:",
+                    options: ["High profits", "Change in strategy, lack of profits, cash flow needs", "Employee satisfaction", "Market dominance"],
+                    correct: 1
+                },
+                {
+                    question: "Merger means:",
+                    options: ["Selling a division", "Combination of two or more companies", "Closing a business", "Firing employees"],
+                    correct: 1
+                },
+                {
+                    question: "Demerger involves:",
+                    options: ["Merging companies", "Splitting or separating business units", "Hiring staff", "Expanding markets"],
+                    correct: 1
+                },
+                {
+                    question: "Reverse merger allows:",
+                    options: ["Public company to go private", "Private company to become public without IPO", "Companies to merge backward", "Dissolution"],
+                    correct: 1
+                },
+                {
+                    question: "Divestiture means:",
+                    options: ["Acquiring assets", "Selling or liquidating an asset or subsidiary", "Hiring employees", "Marketing products"],
+                    correct: 1
+                },
+                {
+                    question: "A joint venture (JV) is:",
+                    options: ["Single company operation", "Entity formed by two or more companies for a specific project", "Government program", "Marketing alliance"],
+                    correct: 1
+                },
+                {
+                    question: "Strategic alliance involves:",
+                    options: ["Merging completely", "Collaborating while remaining independent", "Dissolution", "Employee exchange"],
+                    correct: 1
+                },
+                {
+                    question: "Slump sale is:",
+                    options: ["Sale of individual assets", "Transfer of one or more undertakings for lump sum", "Employee sale", "Marketing sale"],
+                    correct: 1
+                },
+                {
+                    question: "Capital restructuring specifically focuses on:",
+                    options: ["Marketing changes", "Changing the debt/equity mix", "Employee structure", "Product line"],
+                    correct: 1
+                },
+                {
+                    question: "Benefits of restructuring include:",
+                    options: ["Increased competition", "Increased market share and reduced competition", "Higher costs", "Lower efficiency"],
+                    correct: 1
+                },
+                {
+                    question: "Tax benefits in mergers arise from:",
+                    options: ["Higher taxes", "Set-off and carry forward of losses", "Avoiding audits", "Eliminating profits"],
+                    correct: 1
+                },
+                {
+                    question: "Capital structure formula most commonly used is:",
+                    options: ["Assets / Liabilities", "Debt-to-Equity ratio = Total Debt / Total Equity", "Revenue / Expenses", "Profit / Sales"],
+                    correct: 1
+                },
+                {
+                    question: "Equity-based capital structure relies on:",
+                    options: ["Only debt", "Share capital and retained earnings", "Loans only", "Bonds only"],
+                    correct: 1
+                },
+                {
+                    question: "Debt-based capital structure emphasizes:",
+                    options: ["Equity only", "Loans, debentures, and bonds", "Retained earnings", "Reserves"],
+                    correct: 1
+                },
+                {
+                    question: "Hybrid capital structure combines:",
+                    options: ["Assets and liabilities", "Debt and equity elements", "Revenue and expenses", "Cash and credit"],
+                    correct: 1
+                },
+                {
+                    question: "Optimal capital structure is:",
+                    options: ["All debt", "Ideal mix minimizing WACC and maximizing value", "All equity", "Random mix"],
+                    correct: 1
+                },
+                {
+                    question: "Difference between corporate and capital restructuring:",
+                    options: ["Same thing", "Corporate is broad; capital focuses on debt/equity mix", "No difference", "Opposite concepts"],
+                    correct: 1
+                }
+            ]
+        };
+
+        // Quiz State
+        let currentSection = null;
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let score = 0;
+        let startTime = null;
+        let timerInterval = null;
+
+        // DOM Elements
+        const sectionSelection = document.getElementById('sectionSelection');
+        const sectionsGrid = document.getElementById('sectionsGrid');
+        const startQuizBtn = document.getElementById('startQuizBtn');
+        const quizContainer = document.getElementById('quizContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const questionText = document.getElementById('questionText');
+        const questionNumber = document.getElementById('questionNumber');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const progressText = document.getElementById('progressText');
+        const progressFill = document.getElementById('progressFill');
+        const timer = document.getElementById('timer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const explanation = document.getElementById('explanation');
+        const explanationText = document.getElementById('explanationText');
+
+        // Initialize
+        function init() {
+            renderSections();
+            setupEventListeners();
+        }
+
+        // Render Sections
+        function renderSections() {
+            sectionsGrid.innerHTML = '';
+            Object.keys(quizData).forEach(section => {
+                const btn = document.createElement('button');
+                btn.className = 'section-btn';
+                btn.innerHTML = `
+                    ${section}
+                    <span class="section-count">${quizData[section].length} questions</span>
+                `;
+                btn.onclick = () => selectSection(section, btn);
+                sectionsGrid.appendChild(btn);
+            });
+        }
+
+        // Select Section
+        function selectSection(section, btn) {
+            // Remove active from all buttons
+            document.querySelectorAll('.section-btn').forEach(b => b.classList.remove('active'));
+            // Add active to clicked button
+            btn.classList.add('active');
+            currentSection = section;
+            startQuizBtn.disabled = false;
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            startQuizBtn.onclick = startQuiz;
+            prevBtn.onclick = () => navigateQuestion(-1);
+            nextBtn.onclick = () => navigateQuestion(1);
+            document.getElementById('retryBtn').onclick = retryQuiz;
+            document.getElementById('newTopicBtn').onclick = chooseDifferentTopic;
+        }
+
+        // Start Quiz
+        function startQuiz() {
+            if (!currentSection) return;
+
+            currentQuestions = [...quizData[currentSection]];
+            shuffleArray(currentQuestions);
+            currentQuestionIndex = 0;
+            userAnswers = new Array(currentQuestions.length).fill(null);
+            score = 0;
+            startTime = Date.now();
+
+            sectionSelection.style.display = 'none';
+            quizContainer.style.display = 'block';
+            resultsContainer.style.display = 'none';
+
+            startTimer();
+            renderQuestion();
+        }
+
+        // Shuffle Array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Start Timer
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                timer.textContent = `⏱️ ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                if (elapsed > 600) { // 10 minutes warning
+                    timer.classList.add('warning');
+                }
+            }, 1000);
+        }
+
+        // Render Question
+        function renderQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            
+            questionNumber.textContent = `QUESTION ${currentQuestionIndex + 1}`;
+            questionText.textContent = question.question;
+            
+            // Update progress
+            const progress = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
+            
+            // Render options
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                
+                if (userAnswers[currentQuestionIndex] === index) {
+                    optionDiv.classList.add('selected');
+                }
+                
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Hide explanation
+            explanation.style.display = 'none';
+            
+            // Update navigation buttons
+            prevBtn.disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === currentQuestions.length - 1) {
+                nextBtn.textContent = 'Finish Quiz 🎯';
+                nextBtn.classList.add('primary');
+            } else {
+                nextBtn.textContent = 'Next →';
+            }
+        }
+
+        // Select Option
+        function selectOption(index) {
+            const options = optionsContainer.querySelectorAll('.option');
+            
+            // Remove selected from all
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selected to clicked
+            options[index].classList.add('selected');
+            
+            // Save answer
+            userAnswers[currentQuestionIndex] = index;
+            
+            // Show explanation
+            const question = currentQuestions[currentQuestionIndex];
+            if (index === question.correct) {
+                options[index].classList.add('correct');
+                explanation.style.display = 'block';
+                explanationText.textContent = 'Correct! ' + (question.explanation || 'Great job!');
+            } else {
+                options[index].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                explanation.style.display = 'block';
+                explanationText.textContent = 'The correct answer is: ' + question.options[question.correct];
+            }
+            
+            // Disable all options
+            options.forEach(opt => {
+                opt.classList.add('disabled');
+                opt.onclick = null;
+            });
+        }
+
+        // Navigate Question
+        function navigateQuestion(direction) {
+            if (direction === 1) {
+                // Moving forward
+                if (currentQuestionIndex === currentQuestions.length - 1) {
+                    // Finish quiz
+                    finishQuiz();
+                    return;
+                }
+            }
+            
+            currentQuestionIndex += direction;
+            renderQuestion();
+        }
+
+        // Finish Quiz
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            score = 0;
+            currentQuestions.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    score++;
+                }
+            });
+            
+            // Calculate time
+            const totalTime = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(totalTime / 60);
+            const seconds = totalTime % 60;
+            
+            // Show results
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'block';
+            
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            
+            // Set icon based on performance
+            let icon = '🎉';
+            let title = 'Excellent Work!';
+            if (percentage < 50) {
+                icon = '📚';
+                title = 'Keep Practicing!';
+            } else if (percentage < 70) {
+                icon = '👍';
+                title = 'Good Effort!';
+            } else if (percentage < 90) {
+                icon = '🌟';
+                title = 'Great Job!';
+            }
+            
+            document.getElementById('resultsIcon').textContent = icon;
+            document.getElementById('resultsTitle').textContent = title;
+            document.getElementById('resultsScore').textContent = `${score} / ${currentQuestions.length}`;
+            document.getElementById('resultsPercentage').textContent = `${percentage}% Score`;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = currentQuestions.length - score;
+            document.getElementById('timeSpent').textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        // Retry Quiz
+        function retryQuiz() {
+            startQuiz();
+        }
+
+        // Choose Different Topic
+        function chooseDifferentTopic() {
+            sectionSelection.style.display = 'block';
+            quizContainer.style.display = 'none';
+            resultsContainer.style.display = 'none';
+            
+            // Reset selection
+            document.querySelectorAll('.section-btn').forEach(b => b.classList.remove('active'));
+            startQuizBtn.disabled = true;
+            currentSection = null;
+        }
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>

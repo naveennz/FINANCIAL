@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analysis - Pro Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .main-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .option-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .correct-choice {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #10b981 !important;
+            transform: scale(1.02);
+        }
+        .wrong-choice {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #f87171 !important;
+        }
+        .progress-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="min-h-screen py-6 md:py-12 px-4">
+
+<div id="app" class="max-w-4xl mx-auto">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="glass-panel rounded-[2rem] p-8 md:p-16 text-center">
+        <div class="inline-flex p-4 rounded-3xl main-gradient mb-8 shadow-2xl">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">Financial <span class="text-gradient">Analysis</span></h1>
+        <p class="text-slate-400 text-lg mb-10 max-w-xl mx-auto">Master investment decisions, capital structure, and solvency metrics through 80 professional MCQ modules.</p>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-2xl font-bold">80</p>
+                <p class="text-xs uppercase text-slate-500 font-bold tracking-widest">Questions</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-2xl font-bold">11</p>
+                <p class="text-xs uppercase text-slate-500 font-bold tracking-widest">Sections</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-2xl font-bold">8.5</p>
+                <p class="text-xs uppercase text-slate-500 font-bold tracking-widest">Difficulty</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-2xl font-bold">45m</p>
+                <p class="text-xs uppercase text-slate-500 font-bold tracking-widest">Est. Time</p>
+            </div>
+        </div>
+
+        <button onclick="initQuiz()" class="main-gradient text-white px-12 py-5 rounded-2xl font-bold text-lg hover:opacity-90 transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
+            Begin Professional Assessment
+        </button>
+    </div>
+
+    <!-- QUIZ INTERFACE -->
+    <div id="quiz-ui" class="hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <div>
+                <span id="section-tag" class="text-xs font-black uppercase tracking-[0.2em] text-emerald-400 mb-1 block">Section 1</span>
+                <h2 id="section-name" class="text-xl font-bold text-slate-200">Overview of Financial Analysis</h2>
+            </div>
+            <div class="glass-panel px-6 py-3 rounded-2xl flex items-center gap-4">
+                <span class="text-sm font-medium text-slate-400">Score: <span id="live-score" class="text-emerald-400 font-bold">0</span></span>
+                <div class="h-4 w-px bg-white/10"></div>
+                <span class="text-sm font-medium text-slate-400">Question <span id="q-idx" class="text-white font-bold">1</span>/80</span>
+            </div>
+        </div>
+
+        <div class="w-full bg-white/5 h-2 rounded-full mb-10 overflow-hidden">
+            <div id="progress-fill" class="h-full main-gradient progress-glow transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <div class="glass-panel rounded-[2.5rem] p-8 md:p-12 mb-8 relative overflow-hidden">
+            <div id="feedback-hint" class="absolute top-0 left-0 w-full h-1 transition-all duration-300 opacity-0"></div>
+            <h3 id="q-text" class="text-2xl md:text-3xl font-bold leading-snug mb-10"></h3>
+            
+            <div id="options-grid" class="grid gap-4">
+                <!-- Options injected here -->
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center">
+            <button onclick="handlePrev()" id="prev-btn" class="px-8 py-4 rounded-2xl font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all">Back</button>
+            <button onclick="handleNext()" id="next-btn" class="main-gradient px-12 py-4 rounded-2xl font-bold text-white shadow-lg shadow-blue-500/20 active:scale-95 disabled:opacity-50">Next Question</button>
+            <button onclick="finishQuiz()" id="finish-btn" class="hidden bg-emerald-500 px-12 py-4 rounded-2xl font-bold text-white shadow-lg shadow-emerald-500/20">View Final Results</button>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen" class="hidden">
+        <div class="glass-panel rounded-[2.5rem] p-12 text-center">
+            <h2 class="text-3xl font-bold mb-2">Assessment Complete</h2>
+            <p class="text-slate-400 mb-10">Final performance breakdown</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12 mb-12">
+                <div class="relative h-48 w-48">
+                    <svg class="w-full h-full transform -rotate-90">
+                        <circle cx="96" cy="96" r="80" stroke="rgba(255,255,255,0.05)" stroke-width="12" fill="none"/>
+                        <circle id="final-circle" cx="96" cy="96" r="80" stroke="#10b981" stroke-width="12" fill="none" stroke-dasharray="502" stroke-dashoffset="502" class="transition-all duration-1000 ease-out"/>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="final-percent" class="text-5xl font-black">0%</span>
+                        <span class="text-xs uppercase text-slate-500 font-bold tracking-widest mt-1">Total Accuracy</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 w-full max-w-xs">
+                    <div class="bg-emerald-500/10 border border-emerald-500/20 p-6 rounded-3xl">
+                        <span id="res-correct" class="block text-3xl font-black text-emerald-400">0</span>
+                        <span class="text-xs font-bold uppercase text-slate-500 tracking-wider">Correct</span>
+                    </div>
+                    <div class="bg-red-500/10 border border-red-500/20 p-6 rounded-3xl">
+                        <span id="res-wrong" class="block text-3xl font-black text-red-400">0</span>
+                        <span class="text-xs font-bold uppercase text-slate-500 tracking-wider">Wrong</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="location.reload()" class="main-gradient text-white px-12 py-5 rounded-2xl font-bold hover:opacity-90">Retake Assessment</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const sections = [
+        "Overview of Financial Analysis", "Analysis of Financial Decisions", "Analysis of Investment Decisions",
+        "Operating Decisions Analysis", "Capital Structure and Solvency", "Working Capital Management",
+        "Corporate and Capital Restructuring", "Financial Reporting and Modeling", "Ratio Analysis",
+        "Types of Financial Analysis", "Application Questions"
+    ];
+
+    const quizData = [
+        { s: 1, q: "Financial management is primarily concerned with:", a: ["Marketing strategies", "Acquisition, financing, and management of assets", "Human resource planning", "Production management"], c: 1 },
+        { s: 1, q: "Which of the following is NOT a major decision area in financial management?", a: ["Investment decisions", "Financing decisions", "Marketing decisions", "Asset management decisions"], c: 2 },
+        { s: 1, q: "Financial analysis is the process of:", a: ["Preparing financial statements only", "Analyzing financial data to evaluate performance", "Auditing company accounts", "Filing tax returns"], c: 1 },
+        { s: 1, q: "Which group is primarily interested in the earning capacity and future growth prospects?", a: ["Trade unions", "Tax authorities", "Investors", "Suppliers"], c: 2 },
+        { s: 1, q: "External financial analysis is limited because:", a: ["It relies entirely on published financial statements", "It has access to internal records", "It is more detailed", "It is for employees"], c: 0 },
+        { s: 2, q: "Which of the following is NOT a type of financing decision?", a: ["Investment Decision", "Financing Decision", "Dividend Decision", "Marketing Decision"], c: 3 },
+        { s: 2, q: "Capital budgeting decisions relate to:", a: ["Short-term assets", "Long-term fixed and current assets", "Operational expenses", "Compensation"], c: 1 },
+        { s: 2, q: "Which evaluation criterion does NOT consider the time value of money?", a: ["NPV", "IRR", "Payback Period", "PI"], c: 2 },
+        { s: 2, q: "The dividend policy decision involves a trade-off between:", a: ["Debt and equity", "Retaining earnings and cash dividends", "Fixed and variable costs", "Current assets"], c: 1 },
+        { s: 2, q: "Which factor does NOT influence financing decisions?", a: ["Cost", "Risk", "Employee satisfaction", "Control"], c: 2 },
+        { s: 3, q: "The payback period measures:", a: ["Profitability", "Years required to recover costs", "IRR", "Present value"], c: 1 },
+        { s: 3, q: "A major weakness of the payback period method is:", a: ["Difficult to calculate", "Ignores time value of money", "Considers all cash flows", "Too complex"], c: 1 },
+        { s: 3, q: "Net Present Value (NPV) is calculated as:", a: ["PV Inflows + Cost", "PV Inflows - Cost", "Total Inflows - Total Outflows", "FV - PV"], c: 1 },
+        { s: 3, q: "A project should be accepted if:", a: ["NPV is negative", "NPV is zero or positive", "Payback is long", "IRR < Cost of Capital"], c: 1 },
+        { s: 3, q: "Profitability Index (PI) is calculated as:", a: ["Cost / PV Inflows", "PV Inflows / Initial Cost", "NPV / Cost", "Cost - PV Inflows"], c: 1 },
+        { s: 4, q: "Operating decisions are primarily:", a: ["Strategic actions", "Short-term tactical actions", "Marketing strategies", "HR policies"], c: 1 },
+        { s: 4, q: "The break-even point occurs when:", a: ["Revenue > Costs", "Revenue < Costs", "Revenue = Costs", "Fixed = Variable"], c: 2 },
+        { s: 4, q: "The contribution margin is calculated as:", a: ["Sales - Fixed", "Sales - Variable", "Sales - Total", "Variable - Fixed"], c: 1 },
+        { s: 4, q: "The BEP in units formula is:", a: ["Fixed / Price", "Fixed / Variable", "Fixed / Contribution per unit", "Variable / Contribution"], c: 2 },
+        { s: 4, q: "A high degree of operating leverage means:", a: ["Low fixed costs", "Small sales changes cause large profit changes", "No risk", "Low profit"], c: 1 },
+        { s: 4, q: "In a make-or-buy decision, which cost is NOT relevant?", a: ["Variable", "Avoidable Fixed", "Sunk Costs", "Opportunity"], c: 2 },
+        { s: 4, q: "When resources are limited, prioritize products with:", a: ["Highest price", "Lowest variable", "Highest contribution per unit", "Highest contribution per limiting factor"], c: 3 },
+        { s: 4, q: "A special order should be accepted if:", a: ["Covers variable only", "Extra revenue > Extra costs", "From regular customer", "Price = Normal price"], c: 1 },
+        { s: 4, q: "In a shutdown decision, continue if:", a: ["Any loss", "Contribution > Avoidable fixed costs", "Revenue > Total", "Fixed costs are high"], c: 1 },
+        { s: 4, q: "Sensitivity analysis examines:", a: ["Multiple variables", "Changes in one variable", "History only", "Competition"], c: 1 },
+        { s: 5, q: "Capital structure refers to:", a: ["Short-term only", "Combination of debt and equity", "Only equity", "Only retained earnings"], c: 1 },
+        { s: 5, q: "Financial structure includes:", a: ["Long-term only", "All sources including short-term", "Only equity", "Only debt"], c: 1 },
+        { s: 5, q: "Which is NOT a component of capital structure?", a: ["Equity capital", "Preference shares", "Debentures", "Current liabilities"], c: 3 },
+        { s: 5, q: "Optimal capital structure:", a: ["Maximizes debt", "Minimizes WACC & maximizes value", "Only equity", "Ignores risk"], c: 1 },
+        { s: 5, q: "According to MM theory without taxes:", a: ["Affects value", "Irrelevant to value", "Debt > Equity", "Equity > Debt"], c: 1 },
+        { s: 5, q: "Interest tax shield is calculated as:", a: ["Interest × Tax Rate", "Interest / Tax Rate", "Debt × Tax Rate", "Equity × Tax Rate"], c: 0 },
+        { s: 5, q: "Under MM with taxes, using debt:", a: ["Decreases value", "No effect", "Increases value via tax shield", "Increases bankruptcy"], c: 2 },
+        { s: 5, q: "The debt-to-equity ratio measures:", a: ["Profitability", "Liquidity", "Leverage/Solvency", "Efficiency"], c: 2 },
+        { s: 5, q: "A debt ratio of 0.6 means:", a: ["60% assets financed by debt", "60% assets by equity", "60% of equity", "60% of debt"], c: 0 },
+        { s: 5, q: "Interest coverage ratio is calculated as:", a: ["EBIT / Interest", "Interest / EBIT", "Debt / EBIT", "EBIT / Total Debt"], c: 0 },
+        { s: 5, q: "A DSCR of less than 1 indicates:", a: ["Strong ability", "Difficulty meeting debt obligations", "No debt", "High profit"], c: 1 },
+        { s: 5, q: "Solvency refers to:", a: ["Liquidity", "Meeting long-term obligations", "Profitability", "Market share"], c: 1 },
+        { s: 6, q: "Working capital is:", a: ["Assets + Liabilities", "Assets - Liabilities", "Total Assets - Total Liabilities", "Fixed - Current"], c: 1 },
+        { s: 6, q: "Gross working capital refers to:", a: ["Current Assets - Liabilities", "Total Current Assets", "Fixed Assets", "Long-term"], c: 1 },
+        { s: 6, q: "Permanent working capital represents:", a: ["Seasonal", "Minimum amount continuously required", "Zero capital", "Maximum needed"], c: 1 },
+        { s: 6, q: "The operating cycle is:", a: ["Inventory + Receivable Period", "Inventory - Payable", "Receivable - Payable", "Cash + Payable"], c: 0 },
+        { s: 6, q: "The cash cycle is:", a: ["Operating Cycle + Payable", "Operating Cycle - Payable", "Inventory + Payable", "Receivable + Payable"], c: 1 },
+        { s: 6, q: "Under the matching approach:", a: ["Short-term debt only", "Permanent assets via long-term", "All via equity", "Temporary via long-term"], c: 1 },
+        { s: 6, q: "Conservative working capital:", a: ["More short-term", "More long-term (lower risk)", "No financing", "Max short-term"], c: 1 },
+        { s: 6, q: "Aggressive approach:", a: ["Long-term for temp", "Finances permanent via short-term", "Avoids short-term", "No risk"], c: 1 },
+        { s: 7, q: "Corporate restructuring is:", a: ["Salary increase", "Significant modification of capital/ops", "Marketing expansion", "Office move"], c: 1 },
+        { s: 7, q: "Financial restructuring may involve:", a: ["Hierarchy change", "Altering equity & debt schedule", "Hiring", "Branches"], c: 1 },
+        { s: 7, q: "Organizational restructuring includes:", a: ["Changing D/E ratio", "Redesigning jobs & hierarchy", "New shares", "New loans"], c: 1 },
+        { s: 7, q: "A merger involves:", a: ["Splitting", "Two or more combining into one", "Selling assets", "Liquidation"], c: 1 },
+        { s: 7, q: "Disinvestment refers to:", a: ["Acquiring assets", "Selling or liquidating subsidiary", "Merging", "Issuing equity"], c: 1 },
+        { s: 7, q: "A slump sale involves:", a: ["Selling separate assets", "Transferring undertakings for lump sum", "Merging", "Liquidation"], c: 1 },
+        { s: 7, q: "Reverse synergy suggests:", a: ["Merged units better", "Individual units better than merged", "Always synergy", "Always beneficial"], c: 1 },
+        { s: 8, q: "Financial reporting objective:", a: ["Only management", "Useful for investors/creditors", "Only tax", "Only employees"], c: 1 },
+        { s: 8, q: "Which is NOT a fundamental characteristic?", a: ["Relevance", "Faithful representation", "Comparability", "Historical cost"], c: 3 },
+        { s: 8, q: "Going concern assumption:", a: ["Liquidate soon", "Remain in business indefinitely", "Merge", "Change ownership"], c: 1 },
+        { s: 8, q: "Revenue recognition recorded:", a: ["When cash received", "When earned", "Year-end only", "Board approval"], c: 1 },
+        { s: 8, q: "Matching principle requires:", a: ["Cash exchange basis", "Expenses matched to related revenue", "Year-end records", "Revenue before expense"], c: 1 },
+        { s: 8, q: "Horizontal analysis:", a: ["Within one period", "Multiple periods comparison", "Percentages only", "Industry only"], c: 1 },
+        { s: 8, q: "Vertical analysis expresses:", a: ["Changes over time", "Percentage of a significant total", "Absolute amounts", "Ratios"], c: 1 },
+        { s: 8, q: "Common-size statements show:", a: ["Absolute amounts", "Only percentages", "Both", "Industry averages"], c: 1 },
+        { s: 9, q: "Liquidity ratios measure:", a: ["Long-term", "Meeting short-term obligations", "Profitability", "Market performance"], c: 1 },
+        { s: 9, q: "The current ratio is:", a: ["Current Assets / Current Liabilities", "Liabilities / Assets", "Quick / Liabilities", "Assets / Total"], c: 0 },
+        { s: 9, q: "Profitability ratios measure:", a: ["Liquidity", "Ability to generate positive returns", "Solvency", "Market"], c: 1 },
+        { s: 9, q: "Efficiency ratios assess:", a: ["Margins", "Resource usage for revenue", "Debt levels", "Market share"], c: 1 },
+        { s: 9, q: "The gross profit ratio is:", a: ["Net / Sales", "Gross / Sales", "Operating / Sales", "EBIT / Sales"], c: 1 },
+        { s: 10, q: "Intra-firm analysis:", a: ["Competitors", "Same firm over time", "Industry average", "Cross-sectional"], c: 1 },
+        { s: 10, q: "Inter-firm analysis compares:", a: ["Same firm", "Firm with competitors", "Current year only", "Internal Depts"], c: 1 },
+        { s: 10, q: "Short-term analysis focus:", a: ["Capital structure", "Liquidity & current obligations", "Long-term solvency", "10-yr profit"], c: 1 },
+        { s: 10, q: "Long-term analysis examines:", a: ["Current ratio", "Quick ratio", "Solvency & stability", "Cash position"], c: 2 },
+        { s: 10, q: "Dynamic analysis is:", a: ["Vertical", "Horizontal", "Ratio", "Trend"], c: 1 },
+        { s: 11, q: "Fixed Rs 50k, Price Rs 100, Variable Rs 60. BEP units:", a: ["500", "833", "1,000", "1,250"], c: 3 },
+        { s: 11, q: "CA Rs 200k, CL Rs 120k. Working capital:", a: ["320k", "200k", "80k", "120k"], c: 2 },
+        { s: 11, q: "NPV of Rs 50k at 10% means:", a: ["Reject", "Adds Rs 50k to wealth", "Zero return", "Break-even"], c: 1 },
+        { s: 11, q: "EBIT Rs 100k, Interest Rs 20k. Coverage:", a: ["2x", "5x", "10x", "20x"], c: 1 },
+        { s: 11, q: "Debt Rs 400k, Equity Rs 600k. D/E Ratio:", a: ["0.67", "1.50", "0.40", "2.50"], c: 0 },
+        { s: 11, q: "Operating 60d, Payable 20d. Cash cycle:", a: ["80d", "60d", "40d", "20d"], c: 2 },
+        { s: 11, q: "Contribution Rs 30, Fixed Rs 90k. BEP units:", a: ["2,000", "2,500", "3,000", "3,500"], c: 2 },
+        { s: 11, q: "PV Inflows Rs 500k, Initial Rs 400k. PI:", a: ["0.80", "1.00", "1.25", "1.50"], c: 2 },
+        { s: 11, q: "High operating leverage leads to:", a: ["Stable profits", "Large profit changes vs sales", "No fixed", "Low risk"], c: 1 },
+        { s: 11, q: "30% tax, Interest Rs 100k. Annual tax shield:", a: ["30k", "70k", "100k", "130k"], c: 0 }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+    let locked = false;
+
+    function initQuiz() {
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('quiz-ui').classList.remove('hidden');
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        locked = false;
+        const data = quizData[current];
+        document.getElementById('section-tag').innerText = `Section ${data.s}`;
+        document.getElementById('section-name').innerText = sections[data.s - 1];
+        document.getElementById('q-idx').innerText = current + 1;
+        document.getElementById('q-text').innerText = data.q;
+        document.getElementById('live-score').innerText = score;
+        
+        const progress = ((current + 1) / quizData.length) * 100;
+        document.getElementById('progress-fill').style.width = `${progress}%`;
+
+        const optionsGrid = document.getElementById('options-grid');
+        optionsGrid.innerHTML = '';
+
+        data.a.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = "option-btn w-full text-left p-6 rounded-3xl glass-panel border border-white/10 hover:bg-white/5 transition-all flex items-center gap-6";
+            btn.innerHTML = `
+                <span class="flex-shrink-0 w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center font-bold text-slate-400">${String.fromCharCode(65+i)}</span>
+                <span class="text-lg font-medium">${opt}</span>
+            `;
+            
+            // Re-render if going back
+            if (userAnswers[current] !== null) {
+                applyStyles(btn, i, data.c, userAnswers[current]);
+                locked = true;
+            }
+
+            btn.onclick = () => selectOption(i, btn);
+            optionsGrid.appendChild(btn);
+        });
+
+        document.getElementById('prev-btn').style.visibility = current === 0 ? 'hidden' : 'visible';
+        
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        
+        if (current === quizData.length - 1) {
+            nextBtn.classList.add('hidden');
+            finishBtn.classList.remove('hidden');
+        } else {
+            nextBtn.classList.remove('hidden');
+            finishBtn.classList.add('hidden');
+        }
+    }
+
+    function selectOption(index, btn) {
+        if (locked) return;
+        locked = true;
+        
+        const correct = quizData[current].c;
+        userAnswers[current] = index;
+
+        if (index === correct) {
+            score++;
+            document.getElementById('feedback-hint').className = "absolute top-0 left-0 w-full h-1 transition-all duration-300 opacity-100 bg-emerald-500 shadow-[0_0_10px_#10b981]";
+        } else {
+            document.getElementById('feedback-hint').className = "absolute top-0 left-0 w-full h-1 transition-all duration-300 opacity-100 bg-red-500 shadow-[0_0_10px_#ef4444]";
+        }
+
+        // Apply styles to all buttons
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach((b, i) => {
+            applyStyles(b, i, correct, index);
+        });
+        
+        document.getElementById('live-score').innerText = score;
+    }
+
+    function applyStyles(btn, i, correct, user) {
+        if (i === correct) {
+            btn.classList.add('correct-choice');
+        } else if (i === user) {
+            btn.classList.add('wrong-choice');
+        }
+        btn.classList.add('opacity-50');
+        if (i === correct || i === user) btn.classList.remove('opacity-50');
+    }
+
+    function handleNext() {
+        if (current < quizData.length - 1) {
+            current++;
+            renderQuestion();
+            document.getElementById('feedback-hint').className = "absolute top-0 left-0 w-full h-1 transition-all duration-300 opacity-0";
+        }
+    }
+
+    function handlePrev() {
+        if (current > 0) {
+            current--;
+            renderQuestion();
+            document.getElementById('feedback-hint').className = "absolute top-0 left-0 w-full h-1 transition-all duration-300 opacity-0";
+        }
+    }
+
+    function finishQuiz() {
+        document.getElementById('quiz-ui').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+
+        const percent = Math.round((score / quizData.length) * 100);
+        document.getElementById('final-percent').innerText = `${percent}%`;
+        document.getElementById('res-correct').innerText = score;
+        document.getElementById('res-wrong').innerText = quizData.length - score;
+
+        const circle = document.getElementById('final-circle');
+        const offset = 502 - (502 * percent) / 100;
+        setTimeout(() => { circle.style.strokeDashoffset = offset; }, 100);
+    }
+</script>
+
+</body>
+</html>
